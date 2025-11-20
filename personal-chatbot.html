@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Chatbot | Work in Progress</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .project-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: var(--bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card-large {
+            max-width: 900px;
+            width: 100%;
+            background: linear-gradient(135deg, rgba(109, 40, 217, 0.1) 0%, rgba(34, 211, 238, 0.1) 100%);
+            border: 1px solid rgba(109, 40, 217, 0.3);
+            border-radius: 32px;
+            padding: 4rem 3rem;
+            position: relative;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 60px rgba(109, 40, 217, 0.2),
+                        0 0 0 1px rgba(34, 211, 238, 0.1) inset;
+            animation: cardEntrance 1s ease-out;
+        }
+
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .project-card-large::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, 
+                rgba(109, 40, 217, 0.5),
+                rgba(34, 211, 238, 0.5),
+                rgba(109, 40, 217, 0.5));
+            border-radius: 32px;
+            z-index: -1;
+            opacity: 0;
+            animation: borderGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { opacity: 70%; }
+            50% { opacity: 50%; }
+        }
+
+        .project-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .project-tag-large {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(109, 40, 217, 0.2);
+            border: 1px solid rgba(109, 40, 217, 0.4);
+            border-radius: 20px;
+            color: var(--accent-2);
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            animation: tagPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes tagPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(109, 40, 217, 0.3); }
+            50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(109, 40, 217, 0.6); }
+        }
+
+        .project-title-large {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-2) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.3)); }
+            50% { filter: drop-shadow(0 0 20px rgba(34, 211, 238, 0.6)); }
+        }
+
+        .project-content {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .project-description {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: var(--muted);
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .status-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem 3rem;
+            background: rgba(34, 211, 238, 0.1);
+            border: 2px solid rgba(34, 211, 238, 0.3);
+            border-radius: 16px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--accent-2);
+            position: relative;
+            overflow: hidden;
+            animation: statusFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes statusFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .status-badge::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent,
+                rgba(34, 211, 238, 0.3),
+                transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .status-icon {
+            font-size: 1.5rem;
+            animation: iconSpin 4s linear infinite;
+        }
+
+        @keyframes iconSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .coming-soon-text {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(135deg, var(--accent-2) 0%, var(--accent) 50%, var(--accent-2) 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite, textPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes textPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .progress-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .progress-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent-2);
+            animation: dotPulse 1.5s ease-in-out infinite;
+            box-shadow: 0 0 10px rgba(34, 211, 238, 0.6);
+        }
+
+        .progress-dot:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        .progress-dot:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes dotPulse {
+            0%, 100% { 
+                transform: scale(1);
+                opacity: 0.6;
+            }
+            50% { 
+                transform: scale(1.5);
+                opacity: 1;
+            }
+        }
+
+        .back-button {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            padding: 0.75rem 1.5rem;
+            background: rgba(109, 40, 217, 0.2);
+            border: 1px solid rgba(109, 40, 217, 0.4);
+            border-radius: 12px;
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .back-button:hover {
+            background: rgba(109, 40, 217, 0.3);
+            border-color: var(--accent);
+            transform: translateX(-5px);
+            box-shadow: 0 5px 20px rgba(109, 40, 217, 0.3);
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .tech-badge {
+            padding: 0.5rem 1rem;
+            background: rgba(109, 40, 217, 0.15);
+            border: 1px solid rgba(109, 40, 217, 0.3);
+            border-radius: 8px;
+            color: var(--accent-2);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .project-card-large {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .coming-soon-text {
+                font-size: 1.5rem;
+            }
+
+            .status-badge {
+                padding: 1rem 1.5rem;
+                font-size: 1rem;
+            }
+
+            .back-button {
+                top: 1rem;
+                left: 1rem;
+                padding: 0.5rem 1rem;
+                font-size: 0.875rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+
+    <a href="index.html#projects" class="back-button">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Portfolio
+    </a>
+
+    <div class="project-page">
+        <div class="project-card-large">
+            <div class="project-header">
+                <span class="project-tag-large">AI x Web</span>
+                <h1 class="project-title-large">Personal Chatbot</h1>
+            </div>
+
+            <div class="project-content">
+                <p class="project-description">
+                    This project is a narration of an AI-powered chatbot built using Python and Flask. 
+                    The chatbot is designed to answer questions and assist with various tasks, providing 
+                    an intelligent conversational interface that learns and adapts to user interactions.
+                </p>
+
+                <div class="status-container">
+                    <div class="status-badge">
+                        <i class="fa-solid fa-robot status-icon"></i>
+                        <span>Work in Progress</span>
+                    </div>
+                    <div class="coming-soon-text">Publishing Soon</div>
+                    <div class="progress-indicator">
+                        <div class="progress-dot"></div>
+                        <div class="progress-dot"></div>
+                        <div class="progress-dot"></div>
+                    </div>
+                </div>
+
+                <div class="tech-stack">
+                    <span class="tech-badge">HTML</span>
+                    <span class="tech-badge">CSS</span>
+                    <span class="tech-badge">JavaScript</span>
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">Flask</span>
+                    <span class="tech-badge">AI/ML</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
